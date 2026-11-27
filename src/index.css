@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --noir-canvas: #0d0e11;
+    --noir-surface: #14161b;
+    --noir-elevated: #1b1e25;
+    --noir-border: rgba(231, 226, 216, 0.11);
+    --noir-border-strong: rgba(231, 226, 216, 0.22);
+    --noir-burgundy: #8b2635;
+    --noir-burgundy-soft: rgba(139, 38, 53, 0.18);
+    --noir-brass: #c49a52;
+    --noir-paper: #e8decb;
+    --noir-ink: #1e1b18;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--noir-canvas);
+    color: #e7e2d8;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-dossier {
+  background: linear-gradient(180deg, #ede4d3 0%, #e2d6c0 100%);
+  color: #1d1a16;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.noir-grid-bg {
+  background-image:
+    linear-gradient(rgba(231, 226, 216, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(231, 226, 216, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.cork-board-bg {
+  background-color: #13151a;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(139, 38, 53, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(196, 154, 82, 0.06), transparent 45%),
+    linear-gradient(rgba(231, 226, 216, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(231, 226, 216, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #101216;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c303a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444956;
+}
