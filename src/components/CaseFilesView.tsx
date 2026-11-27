@@ -50,15 +50,15 @@ export const CaseFilesView: React.FC<CaseFilesViewProps> = ({
               <div className="border-t border-[#c4b49a] pt-2.5 space-y-1">
                 <div className="font-semibold text-[#1d1a16]">Initial Scene Claim</div>
                 <p>
-                  Dr. Victor Hale pronounced death by acute coronary thrombosis at roughly 9:42 PM,
-                  citing the shattered mantel clock.
+                  Dr. Victor Hale initially attributed death to sudden natural cardiac arrest
+                  (~10:15 PM) inside the double-locked study.
                 </p>
               </div>
               <div className="border-t border-[#c4b49a] pt-2.5 space-y-1">
                 <div className="font-semibold text-[#1d1a16]">Investigative Standard</div>
                 <p>
-                  Treat all verbal pronouncements as unverified. Verify digital safe/HVAC logs,
-                  footwear trace, and independent pathology before filing charges.
+                  Treat all verbal assumptions as unverified. Verify independent pathology,
+                  toxicology, digital safe telemetry, and physical trace before filing charges.
                 </p>
               </div>
             </div>

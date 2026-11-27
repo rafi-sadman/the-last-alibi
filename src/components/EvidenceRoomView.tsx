@@ -7,6 +7,7 @@ import {
   ReliabilityLevel
 } from '../types/game';
 import { EVIDENCE_CATALOG } from '../data/evidence';
+import { FORENSIC_REQUESTS } from '../data/forensics';
 import { EvidencePlateSVG } from './EvidencePlateSVG';
 
 interface EvidenceRoomViewProps {
@@ -222,24 +223,35 @@ export const EvidenceRoomView: React.FC<EvidenceRoomViewProps> = ({
               </div>
 
               {/* Forensic Hook if applicable */}
-              {selectedItem.forensicRequestId && (
-                <div className="pt-1">
-                  {state.completedForensicIds.includes(selectedItem.forensicRequestId) ? (
-                    <div className="flex items-center gap-2 text-xs text-[#8ec9a9]">
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Forensic Lab analysis completed and logged in Evidence Room.</span>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => onRunForensic(selectedItem.forensicRequestId!)}
-                      className="px-4 py-2 bg-[#8b2635] hover:bg-[#9f2d3e] text-[#f5efe6] text-xs font-medium rounded transition-colors flex items-center gap-2 cursor-pointer"
-                    >
-                      <FlaskConical className="w-4 h-4" />
-                      <span>Request Specialist Forensic Analysis</span>
-                    </button>
-                  )}
-                </div>
-              )}
+              {(() => {
+                if (!selectedItem.forensicRequestId) return null;
+                const req = FORENSIC_REQUESTS.find((r) => r.id === selectedItem.forensicRequestId);
+                if (
+                  !req ||
+                  req.requiredEvidenceId !== selectedItem.id ||
+                  !state.discoveredEvidenceIds.includes(req.requiredEvidenceId)
+                ) {
+                  return null;
+                }
+                return (
+                  <div className="pt-1">
+                    {state.completedForensicIds.includes(req.id) ? (
+                      <div className="flex items-center gap-2 text-xs text-[#8ec9a9]">
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Forensic Lab analysis completed and logged in Evidence Room.</span>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => onRunForensic(req.id)}
+                        className="px-4 py-2 bg-[#8b2635] hover:bg-[#9f2d3e] text-[#f5efe6] text-xs font-medium rounded transition-colors flex items-center gap-2 cursor-pointer"
+                      >
+                        <FlaskConical className="w-4 h-4" />
+                        <span>Request Specialist Forensic Analysis</span>
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Detective Classification Tagging */}
               <div className="space-y-2 border-t border-[rgba(231,226,216,0.1)] pt-4">

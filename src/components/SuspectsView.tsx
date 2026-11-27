@@ -72,13 +72,29 @@ export const SuspectsView: React.FC<SuspectsViewProps> = ({
     .map((id) => EVIDENCE_CATALOG[id])
     .filter(Boolean);
 
+  const effectiveSelectedEvidenceId = discoveredItems.some((i) => i.id === selectedEvidenceId)
+    ? selectedEvidenceId
+    : discoveredItems[0]?.id ?? '';
+  const effectiveChallengeStatementId = suspect.initialStatements.some(
+    (s) => s.id === challengeStatementId
+  )
+    ? challengeStatementId
+    : suspect.initialStatements[0]?.id ?? '';
+  const effectiveChallengeEvidenceId = discoveredItems.some((i) => i.id === challengeEvidenceId)
+    ? challengeEvidenceId
+    : discoveredItems[0]?.id ?? '';
+
   const suspectContradictions = suspect.contradictions.filter((c) =>
     state.unlockedContradictionIds.includes(c.id)
   );
 
   const handleChallengeSubmit = () => {
-    if (!challengeStatementId || !challengeEvidenceId) return;
-    const result = onChallengeContradiction(suspect.id, challengeStatementId, challengeEvidenceId);
+    if (!effectiveChallengeStatementId || !effectiveChallengeEvidenceId) return;
+    const result = onChallengeContradiction(
+      suspect.id,
+      effectiveChallengeStatementId,
+      effectiveChallengeEvidenceId
+    );
     setChallengeFeedback(result.message);
   };
 
@@ -319,7 +335,7 @@ export const SuspectsView: React.FC<SuspectsViewProps> = ({
             {interrogationMode === 'evidence' && (
               <div className="flex flex-col sm:flex-row gap-2">
                 <select
-                  value={selectedEvidenceId}
+                  value={effectiveSelectedEvidenceId}
                   onChange={(e) => setSelectedEvidenceId(e.target.value)}
                   aria-label="Select discovered evidence to present"
                   className="flex-1 bg-[#0e1014] border border-[rgba(231,226,216,0.18)] rounded px-3 py-2 text-xs text-[#e7e2d8] focus:outline-none focus:border-[#c49a52]"
@@ -331,8 +347,11 @@ export const SuspectsView: React.FC<SuspectsViewProps> = ({
                   ))}
                 </select>
                 <button
-                  onClick={() => selectedEvidenceId && onPresentEvidence(suspect.id, selectedEvidenceId)}
-                  disabled={!selectedEvidenceId}
+                  onClick={() =>
+                    effectiveSelectedEvidenceId &&
+                    onPresentEvidence(suspect.id, effectiveSelectedEvidenceId)
+                  }
+                  disabled={!effectiveSelectedEvidenceId}
                   className="px-4 py-2 bg-[#c49a52] hover:bg-[#d5aa61] disabled:opacity-40 text-[#14120f] text-xs font-semibold rounded transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -348,7 +367,7 @@ export const SuspectsView: React.FC<SuspectsViewProps> = ({
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <select
-                    value={challengeStatementId}
+                    value={effectiveChallengeStatementId}
                     onChange={(e) => setChallengeStatementId(e.target.value)}
                     aria-label="Select suspect claim to challenge"
                     className="bg-[#0e1014] border border-[rgba(231,226,216,0.18)] rounded px-2.5 py-2 text-xs text-[#e7e2d8]"
@@ -360,7 +379,7 @@ export const SuspectsView: React.FC<SuspectsViewProps> = ({
                     ))}
                   </select>
                   <select
-                    value={challengeEvidenceId}
+                    value={effectiveChallengeEvidenceId}
                     onChange={(e) => setChallengeEvidenceId(e.target.value)}
                     aria-label="Select contradicting evidence"
                     className="bg-[#0e1014] border border-[rgba(231,226,216,0.18)] rounded px-2.5 py-2 text-xs text-[#e7e2d8]"

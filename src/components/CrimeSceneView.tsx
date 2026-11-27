@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Eye, FlaskConical, Search } from 'lucide-react';
 import { GameState, InteractiveObject, LocationId, NavTabId } from '../types/game';
 import { ROOMS_DATA } from '../data/locations';
 import { EVIDENCE_CATALOG } from '../data/evidence';
+import { FORENSIC_REQUESTS } from '../data/forensics';
 import { RoomDioramaSVG } from './RoomDioramaSVG';
 
 interface CrimeSceneViewProps {
@@ -26,6 +27,13 @@ export const CrimeSceneView: React.FC<CrimeSceneViewProps> = ({
   );
   const [heroError, setHeroError] = useState(false);
 
+  useEffect(() => {
+    const room = ROOMS_DATA.find((r) => r.id === state.activeLocation) ?? ROOMS_DATA[0];
+    setSelectedObjId((prev) =>
+      room.objects.some((o) => o.id === prev) ? prev : (room.objects[0]?.id ?? null)
+    );
+  }, [state.activeLocation]);
+
   const handleRoomSwitch = (locId: LocationId) => {
     onSelectLocation(locId);
     const nextRoom = ROOMS_DATA.find((r) => r.id === locId);
@@ -45,7 +53,15 @@ export const CrimeSceneView: React.FC<CrimeSceneViewProps> = ({
     if (!evidenceId) return null;
     const item = EVIDENCE_CATALOG[evidenceId];
     if (!item?.forensicRequestId) return null;
-    const reqId = item.forensicRequestId;
+    const req = FORENSIC_REQUESTS.find((r) => r.id === item.forensicRequestId);
+    if (
+      !req ||
+      req.requiredEvidenceId !== evidenceId ||
+      !state.discoveredEvidenceIds.includes(req.requiredEvidenceId)
+    ) {
+      return null;
+    }
+    const reqId = req.id;
     const done = state.completedForensicIds.includes(reqId);
     if (done) {
       return (
@@ -159,8 +175,9 @@ export const CrimeSceneView: React.FC<CrimeSceneViewProps> = ({
                   </div>
                   <p className="text-xs text-[#cbc3b6] leading-relaxed">
                     Wide-angle capture taken immediately after Arthur and Daniel forced the oak
-                    door. Note the banker lamp lit over the blotter, the half-empty brandy glass,
-                    and the tall rain-streaked sash window on the left.
+                    door. Note the banker lamp lit over the ink-smudged blotter, the upright
+                    stoppered decanter beside a shattered crystal tumbler, and the rain-streaked
+                    sash window bolted on the left.
                   </p>
                 </div>
               </div>

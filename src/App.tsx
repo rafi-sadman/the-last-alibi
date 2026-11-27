@@ -64,14 +64,19 @@ export default function App() {
     clearSavedGameState();
     const fresh = { ...createInitialGameState(), phase: 'PLAYING' as const };
     setGameState(fresh);
+    setSavedSnapshot(fresh);
     saveGameState(fresh);
   };
 
   const handleResume = () => {
     if (savedSnapshot) {
-      setGameState({ ...savedSnapshot, phase: 'PLAYING' });
+      const alreadySolved = savedSnapshot.accusationHistory.some((a) => a.isSolved);
+      setGameState({ ...savedSnapshot, phase: alreadySolved ? 'CASE_CLOSED' : 'PLAYING' });
     } else {
-      setGameState((prev) => ({ ...prev, phase: 'PLAYING' }));
+      setGameState((prev) => ({
+        ...prev,
+        phase: prev.accusationHistory.some((a) => a.isSolved) ? 'CASE_CLOSED' : 'PLAYING'
+      }));
     }
   };
 
@@ -79,20 +84,28 @@ export default function App() {
     clearSavedGameState();
     const fresh = { ...createInitialGameState(), phase: 'PLAYING' as const };
     setGameState(fresh);
+    setSavedSnapshot(fresh);
     saveGameState(fresh);
     showToast('Investigation reset. Starting fresh at 11:15 PM.');
   };
 
   const handleInspectObject = (objectId: string, stage: 1 | 2, evidenceId?: string) => {
+    const validEvidenceId = evidenceId && EVIDENCE_CATALOG[evidenceId] ? evidenceId : undefined;
+    const isNewEvidence = Boolean(
+      validEvidenceId && !gameState.discoveredEvidenceIds.includes(validEvidenceId)
+    );
+
     setGameState((prev) => {
       const nextStages = {
         ...prev.inspectedObjectStages,
         [objectId]: Math.max(prev.inspectedObjectStages[objectId] ?? 0, stage) as 1 | 2
       };
-      const alreadyHas = evidenceId ? prev.discoveredEvidenceIds.includes(evidenceId) : true;
+      const alreadyHas = validEvidenceId
+        ? prev.discoveredEvidenceIds.includes(validEvidenceId)
+        : true;
       const nextEvidence =
-        evidenceId && !alreadyHas
-          ? [...prev.discoveredEvidenceIds, evidenceId]
+        validEvidenceId && !alreadyHas
+          ? [...prev.discoveredEvidenceIds, validEvidenceId]
           : prev.discoveredEvidenceIds;
 
       return {
@@ -102,8 +115,8 @@ export default function App() {
       };
     });
 
-    if (evidenceId && !gameState.discoveredEvidenceIds.includes(evidenceId)) {
-      const ev = EVIDENCE_CATALOG[evidenceId];
+    if (isNewEvidence && validEvidenceId) {
+      const ev = EVIDENCE_CATALOG[validEvidenceId];
       if (ev) showToast(`New Exhibit Logged: ${ev.title}`);
     }
   };
@@ -112,7 +125,16 @@ export default function App() {
     const req = FORENSIC_REQUESTS.find((r) => r.id === forensicId);
     if (!req) return;
 
+    if (!gameState.discoveredEvidenceIds.includes(req.requiredEvidenceId)) {
+      const prereq = EVIDENCE_CATALOG[req.requiredEvidenceId];
+      showToast(`Requires logged exhibit first: ${prereq?.title ?? req.requiredEvidenceId}`);
+      return;
+    }
+
+    if (gameState.completedForensicIds.includes(forensicId)) return;
+
     setGameState((prev) => {
+      if (!prev.discoveredEvidenceIds.includes(req.requiredEvidenceId)) return prev;
       if (prev.completedForensicIds.includes(forensicId)) return prev;
       const nextForensics = [...prev.completedForensicIds, forensicId];
       const nextEv = prev.discoveredEvidenceIds.includes(req.unlockedEvidenceId)
@@ -258,6 +280,14 @@ export default function App() {
       };
     }
 
+    const presentedTitle = EVIDENCE_CATALOG[evidenceId]?.title ?? evidenceId;
+    const otherDiscoveredTitles = match.contradictingEvidenceIds
+      .filter((id) => id !== evidenceId && gameState.discoveredEvidenceIds.includes(id))
+      .map((id) => EVIDENCE_CATALOG[id]?.title)
+      .filter(Boolean);
+    const citedTitles = [presentedTitle, ...otherDiscoveredTitles].join('; ');
+    const confrontationText = `${match.confrontationPrompt} (Cited Exhibit: ${citedTitles})`;
+
     setGameState((prev) => {
       const nextUnlocked = prev.unlockedContradictionIds.includes(match.id)
         ? prev.unlockedContradictionIds
@@ -275,7 +305,8 @@ export default function App() {
               timestamp: time,
               speaker: 'Detective',
               kind: 'challenge',
-              text: match.confrontationPrompt,
+              evidenceId,
+              text: confrontationText,
               contradictionTriggered: match.id
             },
             {

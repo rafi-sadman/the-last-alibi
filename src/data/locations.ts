@@ -7,7 +7,7 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'Ground Floor West · Primary Crime Scene',
     floor: 'Ground Floor',
     atmosphereDescription:
-      'Rain drums against the tall garden-facing sash window. Mahogany bookshelves smell of cold pipe tobacco and damp wool; the air still carries an inexplicable chill despite the heavy radiator.',
+      'Rain streaks the tall garden-facing sash window. Warm light from the brass banker lamp falls across a shattered crystal tumbler, upright brandy decanter, and ink-smudged leather blotter.',
     heroImage: '/src/assets/images/manor_study_crime_scene_1795780096103.jpg',
     objects: [
       {
@@ -20,55 +20,8 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Splintered brass keeper plate where Arthur Collins and Daniel Blackwood forced entry at 10:45 PM.',
         surfaceOutcome:
-          'You confirm the deadbolt was thrown from the inside, with the only brass key still seated in the interior keyhole. No hidden corridor or transom exists above the doorframe.',
+          'You confirm the deadbolt was genuinely thrown from inside, with the sole brass key still seated in the interior keyhole. No hidden corridor or transom exists above the frame.',
         surfaceEvidenceId: 'ev_oak_door'
-      },
-      {
-        id: 'obj_study_clock',
-        locationId: 'study',
-        name: 'Shattered Mantel Clock & Paperweight',
-        shortLabel: 'Mantel Clock',
-        x: 78,
-        y: 35,
-        surfaceDescription:
-          'A heavy walnut mantel timepiece lies tilted near the hearth, glass face spiderwebbed.',
-        surfaceOutcome:
-          'The pendulum has jammed, freezing the brass hands at 9:42 PM. Eighteen inches away sits a cast-brass maritime paperweight bearing smudged thumb and palm impressions matching Daniel Blackwood.',
-        surfaceEvidenceId: 'ev_stopped_clock'
-      },
-      {
-        id: 'obj_study_desk',
-        locationId: 'study',
-        name: 'Mahogany Desk & Crystal Brandy Glass',
-        shortLabel: 'Desk & Brandy',
-        x: 50,
-        y: 56,
-        surfaceDescription:
-          'Adrian’s leather blotter, fountain pen, and a half-empty cut-crystal brandy tumbler beneath the brass banker lamp.',
-        surfaceOutcome:
-          'Tilting the crystal tumbler beneath the banker lamp reveals fine, slow-dissolving white crystalline sediment settled along the bottom edge. You seal the glass for forensic toxicology.',
-        surfaceEvidenceId: 'ev_brandy_glass',
-        deepInspectionPrompt: 'Inspect the wall paneling behind the mahogany desk',
-        deepOutcome:
-          'Behind an oil portrait of Blackwood Foundry sits a recessed Chubb electronic wall safe. Extracting its EEPROM audit log reveals the safe was opened with Adrian’s personal 6-digit PIN at 10:01:14 PM—nineteen minutes AFTER the clock stopped. The folder slot labeled "FOUNDRY COMPLIANCE — HALE" is empty.',
-        deepEvidenceId: 'ev_safe_log'
-      },
-      {
-        id: 'obj_study_hearth',
-        locationId: 'study',
-        name: 'Fireplace Hearth & Wall Thermostat',
-        shortLabel: 'Hearth & HVAC',
-        x: 84,
-        y: 72,
-        surfaceDescription:
-          'Cold black grate, iron flue lever, and a wall-mounted digital smart thermostat beside the mantel.',
-        surfaceOutcome:
-          'Pulling the manor smart-HVAC history off the wall controller exposes a startling manual override: the study setpoint was plunged from 21.5°C to 11.0°C at 10:15 PM, then quietly restored to 21.5°C at 10:55 PM.',
-        surfaceEvidenceId: 'ev_hvac_log',
-        deepInspectionPrompt: 'Sift through the cold fireplace ash and open flue',
-        deepOutcome:
-          'The cast-iron chimney flue damper was cranked wide open, drafting freezing November air down the chimney. Tucked under cold cinders rests one unburned corner of heavyweight bond paper stamped: "...HALE, V. — CLEARANCE #402 / FOUNDRY".',
-        deepEvidenceId: 'ev_fireplace_scrap'
       },
       {
         id: 'obj_study_window',
@@ -80,11 +33,60 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Double-hung tall sash window overlooking the wet limestone terrace and dark manor garden.',
         surfaceOutcome:
-          'At first glance the window appears securely bolted from inside—yet dark velvet curtains hang slightly damp at the hem.',
-        deepInspectionPrompt: 'Test the meeting-rail brass latch and examine the exterior sill',
+          'The manual brass turn-catch on the meeting rail is firmly bolted from the inside.',
+        deepInspectionPrompt: 'Inspect the exterior sash seams and outer stone sill',
         deepOutcome:
-          'The meeting rail uses a bevelled automatic brass spring-latch: pulling the upper/lower sash shut from outside causes the spring bolt to snap locked by itself! Fresh horizontal scrape marks and damp rainwater smudges line the outer sill.',
+          'Dust and delicate cobwebs spanning the exterior meeting rail are completely unbroken—proving nobody opened or climbed through this window tonight. Both door and window were genuinely sealed from inside.',
         deepEvidenceId: 'ev_sash_window'
+      },
+      {
+        id: 'obj_study_desk',
+        locationId: 'study',
+        name: 'Mahogany Desk, Tumbler & Safe',
+        shortLabel: 'Desk & Tumbler',
+        x: 50,
+        y: 56,
+        surfaceDescription:
+          'Banker lamp glowing over Adrian’s ledger, upright crystal decanter, and a shattered crystal tumbler across the blotter.',
+        surfaceOutcome:
+          'Adrian’s fountain-pen ink cuts across an unfinished fraud memo ("County Fraud 9:00 AM — Custodian #02..."), knocked sideways when the crystal tumbler shattered during sudden collapse. You seal both decanter and shards for toxicology.',
+        surfaceEvidenceId: 'ev_brandy_glass',
+        deepInspectionPrompt: 'Inspect the wall paneling behind the mahogany desk',
+        deepOutcome:
+          'Behind an oil portrait sits a recessed Chubb electronic wall safe. EEPROM memory logs [20:31:05 — OPENED (Adrian PIN)] and [22:04:11 — OPENED (Adrian PIN)], proving Adrian was alive at 10:04 PM! Inside lies a Hargrave & Finch Forensic Audit exposing £340,000 in Trust Vault replicas accessed via Custodian Key-Token #02.',
+        deepEvidenceId: 'ev_safe_audit'
+      },
+      {
+        id: 'obj_study_pillbox',
+        locationId: 'study',
+        name: 'Desk Side Drawer & Brass Pill-Case',
+        shortLabel: 'Pill-Case',
+        x: 68,
+        y: 38,
+        surfaceDescription:
+          'Small walnut side organizer holding Adrian’s spectacles, pocket knife, and a 7-day brass prescription pill-case.',
+        surfaceOutcome:
+          'The brass pillbox holds blue-and-white #0 reflux capsules for Saturday and Sunday, while Friday (Nov 17) is empty.',
+        deepInspectionPrompt: 'Examine the Friday compartment lining under a magnifier',
+        deepOutcome:
+          'Inside the empty Friday (Nov 17) slot sit loose grains of off-white cornstarch powder and a torn flake of blue gelatin—unlike the smooth factory-sealed capsules in Saturday and Sunday. Requires Botanical Mass-Spec.',
+        deepEvidenceId: 'ev_pillbox_trace'
+      },
+      {
+        id: 'obj_study_hearth',
+        locationId: 'study',
+        name: 'Fireplace Hearth & Grate Ash',
+        shortLabel: 'Hearth Ash',
+        x: 84,
+        y: 72,
+        surfaceDescription:
+          'Low dying embers inside the iron grate beneath the carved stone mantel.',
+        surfaceOutcome:
+          'Freshly burned paper ash curls atop the warm coal bed, separate from the charred wood.',
+        deepInspectionPrompt: 'Recover unburned document fragments from the hearth ash',
+        deepOutcome:
+          'Tucked beneath the grate sits a scorched corner of insurance underwriting paper stamped: "...HALE, V. — CARDIAC STRESS CLEARANCE 2024 / POLICY #881". Someone burned Dr. Hale’s 2024 clearance here tonight.',
+        deepEvidenceId: 'ev_fireplace_scrap'
       }
     ]
   },
@@ -94,7 +96,7 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'Ground Floor Center · Corridor & Grand Staircase',
     floor: 'Ground Floor',
     atmosphereDescription:
-      'Dark oak wainscoting stretches toward the study door. A grandfather chime stands silent against the far wall beside the coat rack and network alcove.',
+      'Dark oak wainscoting leads past the grand staircase toward the study door. A walnut console cabinet and brass coat rack stand opposite the network alcove.',
     objects: [
       {
         id: 'obj_hall_floor',
@@ -106,20 +108,20 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Polished herringbone oak flooring directly outside the forced study door.',
         surfaceOutcome:
-          'A four-foot patch right outside the study threshold is faintly damp and smells sharply of pine disinfectant—someone hurriedly mopped up mud or footprints earlier tonight.',
+          'While the rest of the hallway is dry, a four-foot arc directly outside the study door remains tacky with pine disinfectant and holds two specks of dark peat and a crushed evergreen needle tip.',
         surfaceEvidenceId: 'ev_mop_streak'
       },
       {
         id: 'obj_hall_stairs',
         locationId: 'main_hall',
-        name: 'Oak Staircase Newel Post',
-        shortLabel: 'Stair Banister',
+        name: 'Oak Staircase Post & Boot Bench',
+        shortLabel: 'Stair & Boots',
         x: 52,
         y: 44,
         surfaceDescription:
-          'Carved oak balustrade rising toward the Guest Bedroom wing.',
+          'Carved oak balustrade rising toward the upper suites, with Daniel’s size 11 Chelsea boots resting beneath the bench.',
         surfaceOutcome:
-          'A fresh crescent dent marks the polished oak post at waist height, with tiny varnish flakes caught in a faint skin scuff—consistent with a bare fist striking the wood in anger.',
+          'A fresh crescent dent marks the oak newel post matching Daniel Blackwood’s scraped right knuckles—and his lug-soled Chelsea boots below are completely dry and free of any mud or peat.',
         surfaceEvidenceId: 'ev_daniel_knuckle'
       },
       {
@@ -132,24 +134,24 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'House landline switchboard and estate fiber router console tucked inside a walnut cabinet.',
         surfaceOutcome:
-          'Call logs confirm Adrian’s last phone call ended at 9:05 PM with corporate legal counsel. Furthermore, Guest Bedroom Wi-Fi telemetry shows zero device activity between 9:59 PM and 10:44 PM.',
+          'Adrian’s study landline ended its last call at 9:05 PM. Meanwhile, the Guest Bedroom router records Dr. Hale’s devices sustaining an active encrypted VoIP call from 10:18 PM to 10:40 PM.',
         surfaceEvidenceId: 'ev_pbx_log'
       },
       {
         id: 'obj_hall_coat_rack',
         locationId: 'main_hall',
-        name: 'Brass Coat Rack & Umbrella Stand',
-        shortLabel: 'Coat Rack',
+        name: 'Coat Rack & Steward’s Hall Console',
+        shortLabel: 'Hall Console',
         x: 86,
         y: 30,
         surfaceDescription:
-          'Heavy wool overcoats, mackintoshes, and walking canes hung near the side conservatory passage.',
+          'Wool overcoats hanging beside a locked mahogany steward’s key console.',
         surfaceOutcome:
-          'Four dry coats hang beside a dark herringbone tweed overcoat belonging to Dr. Victor Hale.',
-        deepInspectionPrompt: 'Feel the shoulders and inspect the lower hem of Dr. Hale’s coat',
+          'All overcoats on the rack are dry. Behind the coats sits a latched key register drawer.',
+        deepInspectionPrompt: 'Inspect the Manor Trust Vault Custodian Register inside the console',
         deepOutcome:
-          'Despite Dr. Hale insisting he never stepped outdoors after 3:30 PM, the tweed shoulders are cold and rain-damp, and fine crushed white limestone grit clings to the lower cuff—matching only the rear study terrace.',
-        deepEvidenceId: 'ev_tweed_coat'
+          'The signed estate security ledger lists Vault Key-Token assignments: Token #01 — Adrian Blackwood; Token #02 — Arthur Collins (Chief Steward & Butler); Token #03 — Margaret Hayes (Marked REVOKED May 2023).',
+        deepEvidenceId: 'ev_key_register'
       }
     ]
   },
@@ -159,19 +161,19 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'Ground Floor East · Chess Parlour & Archive',
     floor: 'Ground Floor',
     atmosphereDescription:
-      'Floor-to-ceiling mahogany shelves tower above a quiet green-baize chess table. Only a single reading lamp glows in the corner.',
+      'Floor-to-ceiling mahogany shelves surround a quiet green-baize chess table and east bay reading stand lit by a single corner lamp.',
     objects: [
       {
         id: 'obj_lib_chess',
         locationId: 'library',
-        name: 'Baize Chess Table & Tea Tray',
+        name: 'Baize Chess Table & Score Pad',
         shortLabel: 'Chess Table',
         x: 46,
         y: 62,
         surfaceDescription:
-          'An unfinished chess game beside two porcelain cups and a silver teapot.',
+          'An unfinished chess game beside two porcelain cups and a handwritten match tally.',
         surfaceOutcome:
-          'Twenty-four moves played in an even Queen’s Gambit; latent prints on the pieces and cups confirm Arthur Collins and Dr. Victor Hale sat here together until roughly 9:58 PM.',
+          'Twenty-eight moves in a Queen’s Gambit sit beside two cooled cups and a tally dated Nov 17 ("9:15–10:15 PM — A.C. vs V.H."), confirming Arthur Collins and Dr. Hale sat here together for that full hour.',
         surfaceEvidenceId: 'ev_chess_board'
       },
       {
@@ -184,23 +186,27 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Bound ledgers, maritime engineering manuals, and Foundry annual reports.',
         surfaceOutcome:
-          'Most volumes are dusty and untouched, except for "Metallurgical Compendium Vol. IV", whose spine sits half an inch proud of the shelf.',
-        deepInspectionPrompt: 'Pull out "Metallurgical Compendium Vol. IV" and inspect inside',
+          'Most volumes sit undisturbed, except for "Maritime Ledger Vol. IX", whose spine sits slightly proud of the row.',
+        deepInspectionPrompt: 'Pull out "Maritime Ledger Vol. IX" and inspect inside',
         deepOutcome:
-          'The pages have been neatly hollowed out to conceal a silver USB drive! Its encrypted directory contains 42 falsified Foundry worker health clearances signed by Dr. Victor Hale, plus the 2022 death inquest of machinist Thomas Hayes—Margaret Hayes’s brother.',
+          'Hollowed pages conceal a silver USB drive! Metadata shows Margaret Hayes copied Adrian’s confidential offshore Foundry liquidation term sheets at 8:47 PM tonight to leak to minority directors tomorrow.',
         deepEvidenceId: 'ev_usb_audit'
       },
       {
         id: 'obj_lib_alcove',
         locationId: 'library',
-        name: 'East Drive Bay Window',
-        shortLabel: 'Driveway Bay',
+        name: 'East Drive Bay Window & Reading Stand',
+        shortLabel: 'Reading Stand',
         x: 80,
         y: 36,
         surfaceDescription:
-          'Leaded window overlooking the gravel front drive and rain-slicked iron archway.',
+          'Leaded bay window overlooking the empty front gravel turnaround beside a brass reading stand.',
         surfaceOutcome:
-          'From here you can clearly see the front gravel turnaround—empty all evening—and verify that the rear Garden terrace sits completely out of sight on the opposite side of the house.'
+          'The front driveway sits dark and empty. On the lower tray of the reading stand rests a heavy estate horticultural manual.',
+        deepInspectionPrompt: 'Open the bookmarked horticultural compendium on the stand',
+        deepOutcome:
+          'A folded pantry slip marks the chapter on Taxus baccata (English Yew): detailing ethanol alkaloid extraction, bitter taste requiring gelatin encapsulation, and sudden cardiac arrest 30–45 minutes after swallowing.',
+        deepEvidenceId: 'ev_botany_volume'
       }
     ]
   },
@@ -210,45 +216,53 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'Ground Floor Rear · Service Wing & Conservatory Door',
     floor: 'Ground Floor',
     atmosphereDescription:
-      'Copper pans hang above a slate prep island. A narrow timber door leads directly into the conservatory greenhouse and rear gardens.',
+      'Copper pans hang above a slate prep island beside the scullery sink. A timber door opens toward the rear garden and conservatory.',
     objects: [
       {
         id: 'obj_kitchen_kettle',
         locationId: 'kitchen',
-        name: 'Stovetop Kettle & Chamomile Mug',
-        shortLabel: 'Kettle & Mug',
+        name: 'Stovetop Kettle & Service Slate',
+        shortLabel: 'Kettle & Slate',
         x: 34,
         y: 52,
         surfaceDescription:
-          'Copper kettle resting on the range beside a stoneware mug.',
+          'Copper kettle resting on the range beside a chamomile mug and the butler’s chalk schedule.',
         surfaceOutcome:
-          'The kettle still radiates residual warmth at 11:20 PM, and a steeped chamomile bag sits in the mug with faint lipstick—corroborating Margaret Hayes’s claim that she made tea here around 10:00 PM.',
+          'The kettle remains warm with Margaret’s lipstick trace on a steeped chamomile mug (~10:00 PM). The adjacent chalk slate logs dinner cleared at 8:15 PM and "8:55 PM — Nightly water, pill tray & decanter to Study (A.C.)".',
         surfaceEvidenceId: 'ev_tea_kettle'
       },
       {
         id: 'obj_kitchen_tray',
         locationId: 'kitchen',
-        name: 'Garden-Door Boot Tray',
+        name: 'Garden-Door Boot Tray & Utility Rack',
         shortLabel: 'Boot Tray',
         x: 76,
         y: 68,
         surfaceDescription:
-          'Rubber Wellingtons lined neatly beside the service door leading out to the greenhouse.',
+          'Footwear neatly aligned beside the service door leading out to the conservatory.',
         surfaceOutcome:
-          'Tucked behind Arthur’s muddy Wellingtons sit Eleanor Blackwood’s burgundy satin heels. They are speckled with dark potting compost and cigarette ash—matching the greenhouse, NOT the white limestone terrace.',
-        surfaceEvidenceId: 'ev_eleanor_shoes'
+          'Eleanor Blackwood’s burgundy satin heels sit on the front mat speckled with east-gate cinder gravel and cigarette ash—zero dark peat or yew needles.',
+        surfaceEvidenceId: 'ev_eleanor_shoes',
+        deepInspectionPrompt: 'Inspect the rubber boots pushed behind the mop bucket',
+        deepOutcome:
+          'Hidden behind the wrung-out pine mop sit Arthur Collins’s size 9 rubber Wellingtons, their heel cleats caked with wet greenhouse peat and crushed evergreen needles. Requires Footwear Soil Match.',
+        deepEvidenceId: 'ev_arthur_boots'
       },
       {
         id: 'obj_kitchen_log',
         locationId: 'kitchen',
-        name: 'Butler’s Service Slate & Pantry Sink',
-        shortLabel: 'Service Slate',
+        name: 'Scullery Cabinet & Utility Sink',
+        shortLabel: 'Scullery Sink',
         x: 56,
         y: 34,
         surfaceDescription:
-          'Chalkboard schedule of evening service and a wrung-out string mop leaning by the utility sink.',
+          'Deep porcelain utility sink and low scullery storage cabinet behind the prep island.',
         surfaceOutcome:
-          'The slate records dinner cleared at 8:15 PM, brandy decanter delivered at 8:45 PM, and "4:00 PM — Dr. Hale routine blood draw (Study)". The string mop smells strongly of pine disinfectant, matching the streak outside the study.'
+          'A faint aroma of pine soap and warmed spirits lingers around the utility drain.',
+        deepInspectionPrompt: 'Search inside the low scullery cabinet and check the sink P-trap',
+        deepOutcome:
+          'Inside the cabinet sits a freshly scoured, unlined copper reduction pan still slightly warm to the touch, and the utility sink P-trap holds dark green macerated plant pulp. Requires Copper & Sink Micro-Exam.',
+        deepEvidenceId: 'ev_copper_pan'
       }
     ]
   },
@@ -258,7 +272,7 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'First Floor East · Assigned to Dr. Victor Hale',
     floor: 'First Floor',
     atmosphereDescription:
-      'A quiet mahogany-furnished guest suite assigned to Dr. Victor Hale for the weekend. The bedcover is neatly turned down; an en-suite bathroom door stands ajar.',
+      'A quiet mahogany-furnished suite assigned to Dr. Victor Hale. Polished dress Oxfords sit dry beside the radiator; an en-suite bathroom door stands ajar.',
     objects: [
       {
         id: 'obj_guest_bag',
@@ -270,23 +284,23 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Dr. Victor Hale’s latched leather medical bag resting on the wardrobe bench.',
         surfaceOutcome:
-          'Inside sits a blood pressure cuff, stethoscope, a used 21G vacutainer hub (for the 4:00 PM draw), and an insulated cold-chain vial sleeve (2–8°C) with a spent chemical ice pack. Four slots hold emergency vials; the fifth 2mL ampoule slot is empty.',
+          'Every injectable emergency ampoule inside retains unbroken factory crimp seals—ruling out injection theft. His pocket prescription case carries standard commercial #0 blue-and-white reflux capsules matching Adrian’s legitimate prescription.',
         surfaceEvidenceId: 'ev_medical_bag'
       },
       {
         id: 'obj_guest_nightstand',
         locationId: 'guest_bedroom',
-        name: 'Nightstand & Medical Journal',
+        name: 'Nightstand, Dry Oxfords & Journal',
         shortLabel: 'Nightstand',
         x: 68,
         y: 50,
         surfaceDescription:
-          'Brass reading lamp, neatly folded silk dressing gown, and a hardcover cardiology journal.',
+          'Brass reading lamp, cardiology journal, and Dr. Hale’s dark brown dress Oxfords beside the radiator.',
         surfaceOutcome:
-          'Dr. Hale’s dressing gown looks hastily tossed over the chair rather than slept in, and his size 10.5 brown Oxfords sit drying beside the radiator.',
+          'Dr. Hale’s leather Oxfords are bone dry and mirror-polished, showing zero sign of outdoor mud or rain.',
         deepInspectionPrompt: 'Flip through the cardiology journal on the nightstand',
         deepOutcome:
-          'Folded inside page 114 is a torn clinic memo in Hale’s own handwriting: "7:30 PM talk — A.B. refuses joint counsel. Intends full regulator disclosure 09:00 AM Nov 18. Personal exposure: falsified clearances = 18–20 yrs."',
+          'Tucked inside page 84 is a handwritten margin memo from Hale: "7:40 PM — Adrian threatening to report my 2024 insurance cardiac clearance to underwriters tomorrow 9 AM. Must pull and burn my copy tonight."',
         deepEvidenceId: 'ev_hale_note'
       },
       {
@@ -297,13 +311,9 @@ export const ROOMS_DATA: RoomData[] = [
         x: 84,
         y: 72,
         surfaceDescription:
-          'Porcelain sink and small brass wastebasket tucked beneath the towel rail.',
+          'Porcelain washbasin and small brass wastebasket tucked beneath the towel rail.',
         surfaceOutcome:
-          'Only damp hand towels lie on top.',
-        deepInspectionPrompt: 'Empty and examine the bottom of the wastebasket',
-        deepOutcome:
-          'Buried beneath balled tissues lies a freshly torn sterile blister wrapper for an ultra-fine 30-gauge 1mL micro-syringe—far too narrow for drawing venous blood.',
-        deepEvidenceId: 'ev_syringe_wrapper'
+          'Only damp hand towels and ordinary shaving tissue rest inside—zero pill foils, syringe wrappers, or chemical containers are present.'
       }
     ]
   },
@@ -313,7 +323,7 @@ export const ROOMS_DATA: RoomData[] = [
     subtitle: 'Exterior Grounds · Limestone Terrace, Greenhouse & Rear Gate',
     floor: 'Exterior',
     atmosphereDescription:
-      'Cold November drizzle glistens across pale crushed-limestone terrace gravel beneath the study window. Twenty yards away, glass panes glow dimly inside the potting greenhouse.',
+      'Cold November drizzle glistens across pale crushed-limestone terrace gravel beneath the study window. Behind the conservatory greenhouse grows an ancient English Yew hedge.',
     objects: [
       {
         id: 'obj_garden_terrace',
@@ -323,30 +333,26 @@ export const ROOMS_DATA: RoomData[] = [
         x: 24,
         y: 44,
         surfaceDescription:
-          'Narrow crushed-limestone border directly beneath the study’s tall sash window.',
+          'Narrow pale-limestone border directly beneath the study’s tall sash window.',
         surfaceOutcome:
-          'Rain-softened mulch right below the sill holds two crisp impressions of a men’s size 10.5 Goodyear-welted dress Oxford—not heavy hiking or Chelsea boots.',
-        surfaceEvidenceId: 'ev_terrace_footprints',
-        deepInspectionPrompt: 'Lift the tilted limestone flagstone four paces from the window',
-        deepOutcome:
-          'Wedged underneath the loose stone lies a snapped 2mL clear glass pharmaceutical ampoule and a bent 30G needle cap! The rain-blurred label reads "...CCINYL... 20mg/mL / COLD CHAIN".',
-        deepEvidenceId: 'ev_broken_ampoule'
+          'The rain-softened limestone border directly below the study window is completely smooth and unmarked—zero shoe impressions exist along the terrace wall, confirming nobody approached or exited the study window.'
       },
       {
         id: 'obj_garden_greenhouse',
         locationId: 'garden',
-        name: 'Conservatory Greenhouse & Compost Bin',
-        shortLabel: 'Greenhouse Bin',
+        name: 'Conservatory Greenhouse & Rear Yew Hedge',
+        shortLabel: 'Yew & Greenhouse',
         x: 64,
         y: 40,
         surfaceDescription:
-          'Glass potting shed smelling of damp peat, geraniums, and stale menthol tobacco.',
+          'Glass potting shed bordering an ancient Taxus baccata (English Yew) hedge.',
         surfaceOutcome:
-          'Two freshly crushed Virginia Slims cigarette butts sit atop the workbench soil.',
-        deepInspectionPrompt: 'Dig through the damp geranium clippings in the compost bin',
+          'Two young branches on the toxic English Yew hedge have been cleanly snipped tonight; steel pruning shears tucked behind compost sacks carry wet green yew sap beside damp Wellington tracks.',
+        surfaceEvidenceId: 'ev_yew_shears',
+        deepInspectionPrompt: 'Search inside the waterproof biscuit tin behind the potting bench',
         deepOutcome:
-          'Wrapped inside damp potting leaves is an empty foil blister strip for Lorazepam 1mg prescribed to "E. Blackwood", with two tablets punched out tonight.',
-        deepEvidenceId: 'ev_lorazepam_blister'
+          'Concealed in the tin lies a £185,000 Hatton Garden bullion broker settlement ("Bearer Payout — Custodian #02") wrapped inside white cotton silver-polishing gloves—one thumb stained amber-green with a frayed seam thread.',
+        deepEvidenceId: 'ev_broker_receipt'
       },
       {
         id: 'obj_garden_gate',
@@ -358,7 +364,7 @@ export const ROOMS_DATA: RoomData[] = [
         surfaceDescription:
           'Wrought-iron estate boundary gate fitted with an infrared driveway motion logger.',
         surfaceOutcome:
-          'Pulling the infrared perimeter log shows a single gate crossing at 8:32 PM (4 minutes duration), followed by ZERO perimeter motion from 8:40 PM through 10:50 PM—ruling out an outside intruder.',
+          'Infrared perimeter log captures a brief 21:52–22:02 handoff at the gate (matching Eleanor passing her separation bag to her driver), with zero outside entries into the manor.',
         surfaceEvidenceId: 'ev_gate_sensor'
       }
     ]

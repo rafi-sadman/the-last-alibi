@@ -2,68 +2,68 @@ import { ForensicRequest } from '../types/game';
 
 export const FORENSIC_REQUESTS: ForensicRequest[] = [
   {
-    id: 'for_brandy_tox',
-    title: 'Brandy & Blood Toxicology Screen',
-    department: 'County Toxicology Unit',
-    requiredEvidenceId: 'ev_brandy_glass',
-    requestSummary: 'Analyze crystalline residue in Adrian’s brandy glass and cross-check against gastric/blood samples.',
-    findings:
-      'LC-MS/MS identifies Lorazepam (Ativan) in both the crystal glass and Adrian’s bloodstream at 0.08 mg/L—a sedating therapeutic level sufficient to induce heavy drowsiness and slowed reflexes.',
-    limitations:
-      'LIMITATION: Lorazepam at 0.08 mg/L is NOT lethal and cannot produce acute cardiac or respiratory arrest on its own. Something else—or another person—actually caused death.',
-    unlockedEvidenceId: 'ev_brandy_tox',
-    turnaroundLabel: 'Report Ready (#TOX-441)'
-  },
-  {
     id: 'for_coroner_autopsy',
-    title: 'Full Independent Autopsy & Bruise Histology',
+    title: 'Independent Autopsy & Gastric Capsule Exam',
     department: 'County Medical Examiner',
     requiredEvidenceId: 'ev_autopsy_prelim',
-    requestSummary: 'Challenge Dr. Hale’s on-scene "heart attack" pronouncement with a complete pathological autopsy.',
+    requestSummary: 'Verify Dr. Hale’s preliminary cardiac assumption with a complete pathological autopsy and gastric lavage.',
     findings:
-      'Coronary arteries are clear; there was NO myocardial infarction. Death resulted from silent hypoxic respiratory arrest. Histological sectioning of the left antecubital bruise reveals TWO puncture tracks: one ~6 hours older (4:00 PM draw) and one fresh peri-mortem micro-puncture.',
+      'Coronary arteries are unobstructed and there are ZERO needle punctures or blunt-trauma injuries. Gastric exam recovers fragments of a blue-and-white #0 gelatin capsule taken ~35–40 minutes before sudden ventricular fibrillation (~10:14 PM), pinching a stray white cotton fiber.',
     limitations:
-      'LIMITATION: Standard post-mortem cooling charts are unreliable without verifying whether the room temperature was altered, and routine panels do not detect rapid-degrading paralytic agents unless targeted mass-spec is requested.',
+      'LIMITATION: Establishes oral capsule timing (~9:35 PM ingestion) and eliminates injection/blunt assault, but does not identify the toxin or who filled the capsule.',
     unlockedEvidenceId: 'ev_coroner_autopsy',
-    turnaroundLabel: 'Report Ready (#ME-882)'
+    turnaroundLabel: 'Report Ready (#ME-914)'
   },
   {
-    id: 'for_paralytic_spec',
-    title: 'Deep-Tissue Paralytic & Ampoule Mass-Spec',
+    id: 'for_tumbler_tox',
+    title: 'Brandy Decanter & Shattered Tumbler Screen',
+    department: 'County Toxicology Unit',
+    requiredEvidenceId: 'ev_brandy_glass',
+    requestSummary: 'Screen liquid from the crystal decanter and shattered desk tumbler shards for poisons or sedatives.',
+    findings:
+      'LC-MS/MS confirms both the decanter and shattered tumbler held ONLY pure single-malt brandy and water—zero sedatives, zero cyanide, and zero plant alkaloids.',
+    limitations:
+      'LIMITATION: Eliminates the brandy decanter and glass as the murder vehicle, indicating the fatal toxin bypassed the drink inside solid oral medication.',
+    unlockedEvidenceId: 'ev_brandy_tox',
+    turnaroundLabel: 'Report Ready (#TOX-518)'
+  },
+  {
+    id: 'for_capsule_botany',
+    title: 'Capsule Residue & Botanical Mass-Spec',
     department: 'Forensic Pharmacology Lab',
-    requiredEvidenceId: 'ev_broken_ampoule',
-    requestSummary: 'Run targeted mass spectrometry on residue inside the snapped Garden ampoule and compare against the fresh arm puncture.',
+    requiredEvidenceId: 'ev_pillbox_trace',
+    requestSummary: 'Analyze the cornstarch/gelatin residue in Adrian’s Friday pillbox slot alongside gastric contents.',
     findings:
-      'Both samples match Succinylcholine (succinylmonocholine metabolite), an ultra-rapid paralytic requiring 2–8°C cold-chain storage. Trace batch markers link the Garden ampoule directly to the peri-mortem puncture.',
+      'Mass spectrometry identifies crude Taxus baccata (English Yew) Taxine B alkaloid bound with cornstarch and copper-oxide salts—NOT any commercial pharmaceutical from Dr. Hale’s medical kit.',
     limitations:
-      'LIMITATION: Chemical identification proves weapon and substance, but possession and terrace opportunity must still be tied to a specific suspect’s footwear, medical kit, and timeline.',
-    unlockedEvidenceId: 'ev_toxicology_paralytic',
-    turnaroundLabel: 'Report Ready (#PHM-909)'
+      'LIMITATION: Proves crude botanical reduction in an unlined copper vessel rather than medical-grade drugs, requiring physical match to Kitchen cookware and yew hedge access.',
+    unlockedEvidenceId: 'ev_toxicology_botanical',
+    turnaroundLabel: 'Report Ready (#PHM-942)'
   },
   {
-    id: 'for_needle_audit',
-    title: '30G Micro-Syringe vs. 4 PM Blood Draw Audit',
-    department: 'Forensic Pathology Lab',
-    requiredEvidenceId: 'ev_syringe_wrapper',
-    requestSummary: 'Compare the 30-gauge 1mL syringe wrapper from the Guest Bath against standard blood-draw equipment.',
+    id: 'for_sink_copper',
+    title: 'Copper Pan & Utility Sink P-Trap Micro-Exam',
+    department: 'Forensic Micro-Trace Lab',
+    requiredEvidenceId: 'ev_copper_pan',
+    requestSummary: 'Swab the scrubbed scullery copper pan and sink P-trap for plant pulp, solvents, and glove fibers.',
     findings:
-      'A 4:00 PM venous blood draw requires a 21G–22G vacutainer needle (confirmed present in Dr. Hale’s bag). The ultra-fine 30G 1mL micro-syringe wrapper matches ONLY the diameter of the fresh peri-mortem puncture track.',
+      'Recovers macerated Taxus baccata needle fragments, ethanol residue, copper-oxide scale matching Adrian’s stomach capsule, and a bleached white cotton fiber matching butler’s silver-polishing gloves.',
     limitations:
-      'LIMITATION: Proves a 30G syringe was unwrapped in the Guest Bathroom, not by itself when or where it was injected without autopsy correlation.',
-    unlockedEvidenceId: 'ev_needle_comparison',
-    turnaroundLabel: 'Report Ready (#FPA-214)'
+      'LIMITATION: Confirms Kitchen preparation and white cotton glove handling, requiring footwear trace and Vault Custodian records to prove who planted the dose.',
+    unlockedEvidenceId: 'ev_sink_trap_match',
+    turnaroundLabel: 'Report Ready (#MT-317)'
   },
   {
-    id: 'for_shoe_cast',
-    title: 'Terrace Footprint & Footwear Tread Cast',
-    department: 'Forensic Trace & Footwear Unit',
-    requiredEvidenceId: 'ev_terrace_footprints',
-    requestSummary: 'Cast the size 10.5 Oxford impressions below the study window and compare against manor residents’ shoes.',
+    id: 'for_boot_soil',
+    title: 'Wellington Tread, Greenhouse Soil & Hall Grit Match',
+    department: 'Forensic Trace & Botany Unit',
+    requiredEvidenceId: 'ev_arthur_boots',
+    requestSummary: 'Compare soil and plant fragments on Arthur’s Wellingtons against the yew hedge and Main Hall mop grit.',
     findings:
-      'Dental stone casting captures a Goodyear-welted leather sole (size 10.5) with a unique 4mm diagonal heel nick—an exact match to Dr. Victor Hale’s dark brown Oxfords. Eliminates Daniel’s lug boots and Eleanor’s heels.',
+      'Palynology and microscopy match Taxus baccata fragments and greenhouse peat across Arthur’s rubber Wellingtons, the rear yew shears, and the pine-mopped patch outside the study door—while Daniel’s Chelsea boots are dry/clean and Eleanor’s heels carry only gate cinder.',
     limitations:
-      'LIMITATION: Footprint casting establishes presence outside the study sash window during wet weather, requiring HVAC/safe logs to pin down the exact 10:05–10:16 PM window.',
-    unlockedEvidenceId: 'ev_shoe_print_match',
-    turnaroundLabel: 'Report Ready (#TR-119)'
+      'LIMITATION: Links Arthur directly to the yew hedge and outside the study door, requiring Custodian Key-Token #02 records and pill-tray access for full motive and opportunity.',
+    unlockedEvidenceId: 'ev_soil_fiber_match',
+    turnaroundLabel: 'Report Ready (#TR-204)'
   }
 ];

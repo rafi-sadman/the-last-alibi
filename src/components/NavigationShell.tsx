@@ -217,13 +217,37 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
                 </button>
               );
             })}
-            <button
-              onClick={onRestartCase}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded text-sm text-[#c49a52] cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>Restart Investigation</span>
-            </button>
+            {!confirmRestart ? (
+              <button
+                onClick={() => setConfirmRestart(true)}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded text-sm text-[#c49a52] cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Restart Investigation</span>
+              </button>
+            ) : (
+              <div className="p-2.5 rounded bg-[#1b1517] border border-[#8b2635]/60 space-y-2 mt-1">
+                <p className="text-[11px] text-[#e7d6d8]">Erase current progress and restart?</p>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => {
+                      setConfirmRestart(false);
+                      setMobileMenuOpen(false);
+                      onRestartCase();
+                    }}
+                    className="flex-1 py-1.5 bg-[#8b2635] hover:bg-[#a12d3e] text-[#f5efe6] rounded text-xs cursor-pointer"
+                  >
+                    Confirm
+                  </button>
+                  <button
+                    onClick={() => setConfirmRestart(false)}
+                    className="flex-1 py-1.5 bg-[#242832] text-[#d5cec2] rounded text-xs cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

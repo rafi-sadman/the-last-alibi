@@ -440,7 +440,7 @@ export const FinalAccusationView: React.FC<FinalAccusationViewProps> = ({
                 value={writtenExplanation}
                 onChange={(e) => setWrittenExplanation(e.target.value)}
                 rows={4}
-                placeholder="Explain how the 9:42 PM clock, Eleanor’s lorazepam, the 10:01 PM safe PIN, the 10:15 PM thermostat drop, and the sash window fit together..."
+                placeholder="Explain how the sealed study (oak door & sash window), 10:04 PM safe PIN, clean brandy screen, 9:15–10:15 PM chess alibi, and unrelated secrets fit together..."
                 className="w-full bg-[#0e1014] border border-[rgba(231,226,216,0.16)] rounded p-3.5 text-xs text-[#e7e2d8] leading-relaxed focus:outline-none focus:border-[#c49a52]"
               />
             </div>

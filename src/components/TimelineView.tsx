@@ -11,10 +11,13 @@ interface TimelineViewProps {
 }
 
 const TOD_CHOICES = [
-  { id: '9:42', label: '~9:42 PM (Matches shattered mantel clock & Daniel’s argument)' },
-  { id: '10:01', label: 'Before 10:00 PM (While Hale & Arthur played chess)' },
-  { id: '10:14', label: '~10:12–10:15 PM (After 10:01 PM safe opening & just before 10:15 PM HVAC drop)' },
-  { id: '10:40', label: '~10:40 PM (Moments before Arthur knocked on the door)' }
+  { id: '9:32', label: '~9:32 PM (Immediately following Daniel’s heated argument)' },
+  { id: '9:52', label: '~9:52 PM (During the Rear Iron Gate perimeter trip)' },
+  {
+    id: '10:14',
+    label: '~10:12–10:15 PM (After 10:04 PM safe PIN opening, matching gastric & desk ink evidence)'
+  },
+  { id: '10:40', label: '~10:40 PM (Moments before Arthur knocked on the study door)' }
 ];
 
 export const TimelineView: React.FC<TimelineViewProps> = ({
@@ -37,8 +40,15 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
     message: string;
   } | null>(null);
 
+  const effectiveEventAId = visibleEvents.some((e) => e.id === eventAId)
+    ? eventAId
+    : visibleEvents[0]?.id ?? '';
+  const effectiveEventBId = visibleEvents.some((e) => e.id === eventBId)
+    ? eventBId
+    : visibleEvents[1]?.id ?? visibleEvents[0]?.id ?? '';
+
   const handleCompare = () => {
-    if (!eventAId || !eventBId || eventAId === eventBId) {
+    if (!effectiveEventAId || !effectiveEventBId || effectiveEventAId === effectiveEventBId) {
       setCompareResult({
         isConflict: false,
         message: 'Select two distinct timeline events to test for physical or chronological impossibility.'
@@ -46,11 +56,31 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
       return;
     }
 
-    const match = TIMELINE_CONFLICT_PAIRS.find(
-      (pair) =>
-        (pair.eventAId === eventAId && pair.eventBId === eventBId) ||
-        (pair.eventBId === eventAId && pair.eventAId === eventBId)
-    );
+    const isDiscoveryVsSafe =
+      (effectiveEventAId === 'tl_discovery' && effectiveEventBId === 'tl_safe_opened') ||
+      (effectiveEventBId === 'tl_discovery' && effectiveEventAId === 'tl_safe_opened');
+
+    const isDiscoveryVsMop =
+      (effectiveEventAId === 'tl_discovery' && effectiveEventBId === 'tl_arthur_mop') ||
+      (effectiveEventBId === 'tl_discovery' && effectiveEventAId === 'tl_arthur_mop');
+
+    const isCapsuleVsChess =
+      (effectiveEventAId === 'tl_capsule_swallowed' && effectiveEventBId === 'tl_chess_alibi') ||
+      (effectiveEventBId === 'tl_capsule_swallowed' && effectiveEventAId === 'tl_chess_alibi');
+
+    const match =
+      TIMELINE_CONFLICT_PAIRS.find(
+        (pair) =>
+          (pair.eventAId === effectiveEventAId && pair.eventBId === effectiveEventBId) ||
+          (pair.eventBId === effectiveEventAId && pair.eventAId === effectiveEventBId)
+      ) ??
+      (isDiscoveryVsSafe
+        ? TIMELINE_CONFLICT_PAIRS.find((pair) => pair.id === 'conf_daniel_vs_safe')
+        : isDiscoveryVsMop
+        ? TIMELINE_CONFLICT_PAIRS.find((pair) => pair.id === 'conf_mop_vs_dry_boots')
+        : isCapsuleVsChess
+        ? TIMELINE_CONFLICT_PAIRS.find((pair) => pair.id === 'conf_chess_vs_capsule')
+        : undefined);
 
     if (match) {
       onVerifyConflict(match.id);
@@ -62,7 +92,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
       setCompareResult({
         isConflict: false,
         message:
-          'No direct chronological impossibility detected between those two specific entries. Try comparing claimed 9:42 PM / 10:00 PM alibis against verified digital timestamps.'
+          'No direct chronological impossibility detected between those two specific entries. Try comparing Daniel’s row, the chess alibi, or hallway mopping against safe telemetry and trace forensics.'
       });
     }
   };
@@ -79,13 +109,14 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
             </h2>
           </div>
           <p className="text-xs text-[#aba396] leading-relaxed">
-            Cross-examine two logged events to expose impossible alibis or falsified timelines.
-            Discovering digital safe and HVAC records unlocks decisive pairs.
+            Cross-examine two logged events to expose impossible alibis or contradictory claims.
+            Discovering digital safe logs, pillbox evidence, and trace comparisons unlocks decisive
+            pairs.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <select
-              value={eventAId}
+              value={effectiveEventAId}
               onChange={(e) => setEventAId(e.target.value)}
               aria-label="First timeline event"
               className="bg-[#0e1014] border border-[rgba(231,226,216,0.16)] rounded px-3 py-2 text-xs text-[#e7e2d8]"
@@ -98,7 +129,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
             </select>
 
             <select
-              value={eventBId}
+              value={effectiveEventBId}
               onChange={(e) => setEventBId(e.target.value)}
               aria-label="Second timeline event"
               className="bg-[#0e1014] border border-[rgba(231,226,216,0.16)] rounded px-3 py-2 text-xs text-[#e7e2d8]"
@@ -168,8 +199,8 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
               Working Time-of-Death Determination
             </h2>
             <p className="text-xs text-[#aba396] leading-relaxed">
-              Record your working conclusion for when Adrian Blackwood actually died. Beware of
-              staged physical clocks and altered ambient cooling curves.
+              Record your working conclusion for when Adrian Blackwood actually died. Cross-check
+              initial guesses against digital safe activity, gastric pathology, and desk ink clues.
             </p>
 
             <div className="space-y-2 pt-1">
@@ -199,7 +230,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#f5efe6]">
-              Reconstructed Chronology (4:00 PM – 10:55 PM)
+              Reconstructed Chronology (4:00 PM – 10:50 PM)
             </h2>
             <p className="text-xs text-[#9c9488]">
               Shows {visibleEvents.length} of {TIMELINE_EVENTS.length} milestone events unlocked by

@@ -47,7 +47,7 @@ export const DeductionBoardView: React.FC<DeductionBoardViewProps> = ({
 
   // Add node controls
   const [pinKind, setPinKind] = useState<'suspect' | 'evidence' | 'location'>('suspect');
-  const [pinRefId, setPinRefId] = useState<string>('victor');
+  const [pinRefId, setPinRefId] = useState<string>('eleanor');
 
   // Link controls
   const [linkFromId, setLinkFromId] = useState<string>(state.boardNodes[0]?.id ?? '');
@@ -68,21 +68,35 @@ export const DeductionBoardView: React.FC<DeductionBoardViewProps> = ({
     if (kind === 'location') setPinRefId(ROOMS_DATA[0].id);
   };
 
+  const effectivePinRefId =
+    pinKind === 'suspect'
+      ? SUSPECT_LIST.some((s) => s.id === pinRefId)
+        ? pinRefId
+        : SUSPECT_LIST[0].id
+      : pinKind === 'evidence'
+      ? state.discoveredEvidenceIds.includes(pinRefId)
+        ? pinRefId
+        : state.discoveredEvidenceIds[0] ?? ''
+      : ROOMS_DATA.some((r) => r.id === pinRefId)
+      ? pinRefId
+      : ROOMS_DATA[0].id;
+
   const handlePinNode = () => {
-    if (!pinRefId) return;
+    if (!effectivePinRefId) return;
     let label = '';
     let sublabel = '';
     if (pinKind === 'suspect') {
-      const s = SUSPECTS_DATA[pinRefId as SuspectId];
+      const s = SUSPECTS_DATA[effectivePinRefId as SuspectId];
       label = s.name;
       sublabel = `Suspect · ${s.role}`;
     } else if (pinKind === 'evidence') {
-      const ev = EVIDENCE_CATALOG[pinRefId];
+      if (!state.discoveredEvidenceIds.includes(effectivePinRefId)) return;
+      const ev = EVIDENCE_CATALOG[effectivePinRefId];
       if (!ev) return;
       label = ev.title;
       sublabel = `${ev.category} · ${ev.reliability}`;
     } else {
-      const rm = ROOMS_DATA.find((r) => r.id === pinRefId);
+      const rm = ROOMS_DATA.find((r) => r.id === effectivePinRefId);
       if (!rm) return;
       label = rm.name;
       sublabel = rm.floor;
@@ -90,9 +104,9 @@ export const DeductionBoardView: React.FC<DeductionBoardViewProps> = ({
 
     const offset = (state.boardNodes.length % 5) * 42;
     onAddNode({
-      id: `node_${pinKind}_${pinRefId}_${Date.now()}`,
+      id: `node_${pinKind}_${effectivePinRefId}_${Date.now()}`,
       kind: pinKind,
-      refId: pinRefId,
+      refId: effectivePinRefId,
       label,
       sublabel,
       x: 80 + offset,
@@ -181,7 +195,7 @@ export const DeductionBoardView: React.FC<DeductionBoardViewProps> = ({
             </select>
 
             <select
-              value={pinRefId}
+              value={effectivePinRefId}
               onChange={(e) => setPinRefId(e.target.value)}
               aria-label="Select item to pin"
               className="flex-1 min-w-0 bg-[#0e1014] border border-[rgba(231,226,216,0.16)] rounded px-2.5 py-2 text-xs text-[#e7e2d8]"
@@ -374,7 +388,7 @@ export const DeductionBoardView: React.FC<DeductionBoardViewProps> = ({
               type="text"
               value={hypTitle}
               onChange={(e) => setHypTitle(e.target.value)}
-              placeholder="Hypothesis title (e.g., Hale faked the 9:42 PM TOD)"
+              placeholder="Hypothesis title (e.g., Sealed study contradicts physical assault)"
               className="w-full bg-[#0e1014] border border-[rgba(231,226,216,0.14)] rounded px-3 py-2 text-xs text-[#e7e2d8]"
             />
 

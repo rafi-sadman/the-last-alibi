@@ -17,11 +17,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const [imgError, setImgError] = useState(false);
   const [showBriefing, setShowBriefing] = useState(false);
 
-  const hasMeaningfulProgress =
+  const hasMeaningfulProgress = Boolean(
     savedState &&
-    (savedState.discoveredEvidenceIds.length > 1 ||
-      Object.keys(savedState.inspectedObjectStages).length > 0 ||
-      savedState.accusationHistory.length > 0);
+      (savedState.discoveredEvidenceIds.length > 1 ||
+        Object.keys(savedState.inspectedObjectStages).length > 0 ||
+        savedState.completedForensicIds.length > 0 ||
+        savedState.unlockedContradictionIds.length > 0 ||
+        savedState.verifiedTimelineConflicts.length > 0 ||
+        savedState.hypotheses.length > 0 ||
+        Object.keys(savedState.evidenceNotes).length > 0 ||
+        Object.values(savedState.askedTopics).some((arr) => arr.length > 0) ||
+        savedState.accusationHistory.length > 0)
+  );
 
   return (
     <div className="min-h-screen bg-[#0d0e11] text-[#e7e2d8] flex flex-col justify-between relative overflow-hidden">
@@ -143,11 +150,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <div className="border-t border-[#c4b59b] pt-4 space-y-2 text-xs text-[#3f372f]">
                 <div className="flex justify-between gap-4">
                   <span className="font-semibold">Initial Medical Claim</span>
-                  <span>Coronary Thrombosis (~9:42 PM)</span>
+                  <span>Acute Cardiac Arrest (~10:15 PM)</span>
                 </div>
                 <div className="flex justify-between gap-4">
                   <span className="font-semibold">Physical Anomaly</span>
-                  <span>Mantel clock shattered at 9:42 PM</span>
+                  <span>Shattered crystal tumbler; bolted inside</span>
                 </div>
                 <div className="flex justify-between gap-4">
                   <span className="font-semibold">Assigned Suspects</span>
